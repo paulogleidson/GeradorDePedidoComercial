@@ -51,7 +51,7 @@ export default function Carrinho({
             ))}
           </ul>
           <h3 style={{ color: 'green', marginBottom: '5px' }}>Total Estimado: R$ {valorTotalCarrinho.toFixed(2)}</h3>
-          <p style={{ fontSize: '11px', color: '#666', marginTop: 0, marginBottom: '20px' }}>
+          <p style={{ fontSize: '11px', color: '#667', marginTop: 0, marginBottom: '20px' }}>
             *Valor sujeito a variação após pesagem.*
           </p>
           
