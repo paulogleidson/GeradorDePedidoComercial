@@ -1,0 +1,29 @@
+# --- BACKEND (Python/FastAPI) ---
+backend/__pycache__/
+backend/.venv/
+backend/*.py[cod]
+backend/*.log
+backend/.env
+# Ignora as imagens enviadas, mas mantém a pasta se houver um .gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# --- FRONTEND (Node/React) ---
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/*.local
+
+# --- EDITOR / IDEs ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# --- SISTEMA ---
+Thumbs.db
