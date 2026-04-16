@@ -13,7 +13,7 @@ O projeto utiliza uma arquitetura de **Monorepo**, dividida da seguinte forma:
 
 ---
 
-## 🛠️ Pré-requisitos e Instalação
+## Pré-requisitos e Instalação
 
 ### 1. Banco de Dados (PostgreSQL)
 Antes de rodar o código, você deve preparar o ambiente do banco de dados:
@@ -59,7 +59,7 @@ npm run dev
 
 ---
 
-## 📑 Funcionalidades Detalhadas
+## Funcionalidades Detalhadas
 
 1. **Persistência de Dados:** Todos os produtos e pedidos são salvos em tabelas relacionais no PostgreSQL.
 2. **Upload de Imagens:** Suporte para imagens de produtos salvas localmente no servidor.
@@ -73,5 +73,10 @@ npm run dev
 
 ---
 
-## ✒️ Autor
+## Possíveis melhorias:
+
+* **Frontend Mobile:** Desenvolvimento de um aplicativo nativo para Android/iOS para facilitar o uso por vendedores em campo.
+* **Autenticação e JWT:** Implementação de login seguro para múltiplos vendedores usarem o sistema simultaneamente.
+
+## Autor
 **Paulo G. Sampaio**
