@@ -6,6 +6,7 @@ from pydantic import BaseModel
 import shutil
 import os
 from fastapi.middleware.cors import CORSMiddleware
+import urllib.parse
 
 UPLOAD_DIR = "uploads"
 if not os.path.exists(UPLOAD_DIR):
@@ -138,4 +139,50 @@ def deletar(produto_id: int, session: Session = Depends(get_session), token: Non
 
 @app.post("/pedidos/")
 def fechar_pedido(novo: NovoPedido, session: Session = Depends(get_session)):
-    return {"status": "pedido_recebido"}
+    # Cria o registro do pedido no banco
+    pedido = Pedido(
+        cliente_nome=novo.cliente_nome,
+        cliente_telefone=novo.cliente_telefone,
+        valor_total=0.0
+    )
+    session.add(pedido)
+    session.commit()
+    session.refresh(pedido)
+
+    # Processa os itens e monta a mensagem
+    total = 0.0
+    mensagem = f"🛒 *Novo Pedido*\n\n*Cliente:* {novo.cliente_nome}\n*Endereço:* {novo.cliente_endereco}\n\n*Itens:*\n"
+
+    for item_carrinho in novo.itens:
+        produto = session.get(Produto, item_carrinho.produto_id)
+        if not produto:
+            continue
+            
+        subtotal = produto.preco * item_carrinho.quantidade
+        total += subtotal
+        
+        # Salva o item vinculado ao pedido no banco
+        item_db = ItemPedido(
+            pedido_id=pedido.id,
+            produto_id=produto.id,
+            quantidade=item_carrinho.quantidade,
+            preco_unitario=produto.preco
+        )
+        session.add(item_db)
+        
+        medida = "kg" if produto.unidade_medida == "kg" else "x"
+        mensagem += f"- {item_carrinho.quantidade}{medida} {produto.nome} (R$ {subtotal:.2f})\n"
+
+    pedido.valor_total = total
+    session.add(pedido)
+    session.commit()
+
+    mensagem += f"\n*Total Estimado:* R$ {total:.2f}"
+
+    #. Gera o link do WhatsApp
+    telefone_vendedor = "5588999999999" 
+    
+    texto_codificado = urllib.parse.quote(mensagem)
+    link = f"https://wa.me/{telefone_vendedor}?text={texto_codificado}"
+
+    return {"status": "sucesso", "link_whatsapp": link}
